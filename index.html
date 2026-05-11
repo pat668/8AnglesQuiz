@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angles Quiz — Transversal &amp; Parallel Lines</title>
+<style>
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f2;
+  --color-background-info: #e6f1fb;
+  --color-background-success: #eaf3de;
+  --color-background-danger: #fcebeb;
+  --color-background-warning: #faeeda;
+  --color-text-primary: #2c2c2a;
+  --color-text-secondary: #5f5e5a;
+  --color-text-tertiary: #888780;
+  --color-text-info: #185fa5;
+  --color-text-success: #3b6d11;
+  --color-text-danger: #a32d2d;
+  --color-text-warning: #854f0b;
+  --color-border-secondary: rgba(44,44,42,0.28);
+  --color-border-tertiary: rgba(44,44,42,0.14);
+  --color-border-info: #185fa5;
+  --color-border-success: #3b6d11;
+  --color-border-danger: #a32d2d;
+  --color-border-warning: #854f0b;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background: #f0ede6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.wrap { width: 100%; max-width: 580px; }
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--radius-md);
+  padding: 6px 16px;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: background 0.1s;
+}
+button:hover:not(:disabled) { background: var(--color-background-secondary); }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+input[type="number"] {
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--radius-md);
+  padding: 6px 8px;
+  outline: none;
+}
+input[type="number"]:focus { border-color: var(--color-border-info); box-shadow: 0 0 0 3px rgba(24,95,165,0.12); }
+input[type="number"]:disabled { background: var(--color-background-secondary); opacity: 0.75; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+input[type="number"] { -moz-appearance: textfield; }
+
+.qcard { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+.rtag { font-size: 11px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: 20px; padding: 2px 10px; display: inline-block; margin-bottom: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.optb { padding: 6px 15px; border-radius: var(--radius-md); font-size: 13px; cursor: pointer; }
+.optb.sel { background: var(--color-background-info); border-color: var(--color-border-info); color: var(--color-text-info); }
+.optb.ok  { background: var(--color-background-success); border-color: var(--color-border-success); color: var(--color-text-success); pointer-events: none; }
+.optb.ng  { background: var(--color-background-danger);  border-color: var(--color-border-danger);  color: var(--color-text-danger);  pointer-events: none; }
+.qdot { width: 22px; height: 22px; border-radius: 50%; border: 0.5px solid var(--color-border-secondary); font-size: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--color-text-tertiary); flex-shrink: 0; }
+.qdot.cur { border-color: var(--color-border-info); color: var(--color-text-info); font-weight: 500; }
+.qdot.ok  { background: var(--color-background-success); }
+.qdot.ng  { background: var(--color-background-danger); }
+.sol { font-size: 12px; font-family: var(--font-mono); white-space: pre-wrap; padding: 10px 14px; background: var(--color-background-secondary); border-left: 2px solid var(--color-border-info); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-top: 8px; line-height: 1.8; }
+.inrow { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="padding:0.5rem 0">
+
+<div style="display:flex;justify-content:space-between;margin-bottom:4px">
+  <span id="ql" style="font-size:13px;color:var(--color-text-secondary)"></span>
+  <span id="sc" style="font-size:13px;font-weight:500"></span>
+</div>
+<div style="height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:12px">
+  <div id="pb" style="height:3px;background:#1D9E75;border-radius:2px;width:0%;transition:width .3s"></div>
+</div>
+<div id="dots" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px"></div>
+
+<div class="qcard">
+  <div id="rtag" class="rtag"></div>
+  <p id="qnum" style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 2px"></p>
+  <p id="qprompt" style="font-size:16px;font-weight:500;margin:0 0 10px"></p>
+  <div id="diagram" style="display:flex;justify-content:center;margin-bottom:10px"></div>
+  <div id="fields"></div>
+</div>
+
+<div id="feedback" style="display:none;padding:9px 14px;border-radius:var(--radius-md);border:0.5px solid;margin:8px 0;font-size:14px;font-weight:500"></div>
+<div id="solwrap" style="display:none;margin-bottom:8px">
+  <button id="solbtn" onclick="toggleSol()">Show worked solution</button>
+  <div id="soldiv" style="display:none"></div>
+</div>
+<div style="display:flex;gap:8px;justify-content:space-between;margin-top:8px">
+  <button onclick="go(-1)">&#8592; Prev</button>
+  <button id="ckbtn" onclick="chkAns()">Check answer</button>
+  <button onclick="go(1)">Next &#8594;</button>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ── SVG helpers ──────────────────────────────────────── */
+const TC='#2c2c2a', DR=Math.PI/180;
+const f=n=>(+n).toFixed(1);
+const P=(cx,cy,r,a)=>[cx+r*Math.cos(a*DR), cy-r*Math.sin(a*DR)];
+const L=(x1,y1,x2,y2,w=1.5)=>
+  `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${TC}" stroke-width="${w}" stroke-linecap="round"/>`;
+const Tx=(x,y,s,an='middle',sz=11)=>
+  `<text x="${f(x)}" y="${f(y)}" text-anchor="${an}" dominant-baseline="middle" font-size="${sz}" fill="${TC}">${s}</text>`;
+const Ac=(cx,cy,r,a1,a2)=>{
+  const[x1,y1]=P(cx,cy,r,a1),[x2,y2]=P(cx,cy,r,a2),sp=((a2-a1)+360)%360;
+  return`<path d="M${f(x1)},${f(y1)} A${r},${r} 0 ${sp>180?1:0} 0 ${f(x2)},${f(y2)}" stroke="${TC}" stroke-width="1" fill="none"/>`;
+};
+const RA=(x,y,d1,d2,s=8)=>{
+  const[p1x,p1y]=P(x,y,s,d1),[p2x,p2y]=P(x,y,s,d2);
+  return`<path d="M${f(p1x)},${f(p1y)} L${f(p1x+p2x-x)},${f(p1y+p2y-y)} L${f(p2x)},${f(p2y)}" stroke="${TC}" stroke-width="1" fill="none"/>`;
+};
+const Arr=(x1,y1,x2,y2)=>{
+  const a=Math.atan2(y2-y1,x2-x1),
+        h1=[x2-7*Math.cos(a-.35),y2-7*Math.sin(a-.35)],
+        h2=[x2-7*Math.cos(a+.35),y2-7*Math.sin(a+.35)];
+  return L(x1,y1,x2,y2)+`<polygon points="${f(x2)},${f(y2)} ${f(h1[0])},${f(h1[1])} ${f(h2[0])},${f(h2[1])}" fill="${TC}"/>`;
+};
+const Lb=(cx,cy,lr,a1,a2,t)=>{
+  const sp=((a2-a1)+360)%360,m=a1+sp/2;
+  const[lx,ly]=P(cx,cy,lr,m);
+  return Tx(lx,ly,t);
+};
+const Sv=c=>`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="max-width:240px;width:100%;display:block;margin:auto">${c}</svg>`;
+
+/* clickable unknown-angle label */
+function UL(cx,cy,nm,iid){
+  return `<rect x="${f(cx-13)}" y="${f(cy-10)}" width="26" height="20" rx="4"
+    style="fill:#e6f1fb;opacity:0.9;cursor:pointer"
+    onclick="var e=document.getElementById('${iid}');if(e){e.focus();e.select()}"/>
+  <text x="${f(cx)}" y="${f(cy)}" text-anchor="middle" dominant-baseline="middle"
+    font-size="11" style="fill:#185fa5;font-weight:600;cursor:pointer"
+    onclick="var e=document.getElementById('${iid}');if(e){e.focus();e.select()}">${nm}</text>`;
+}
+function ulAt(cx,cy,lr,a1,a2,nm,iid){
+  const sp=((a2-a1)+360)%360,m=a1+sp/2;
+  const[lx,ly]=P(cx,cy,lr,m);
+  return Ac(cx,cy,Math.round(lr*0.65),a1,a2)+UL(lx,ly,nm,iid);
+}
+
+/* ── diagram templates ────────────────────────────────── */
+function dStr(θ,kn,un,ix=100,iy=60){
+  const[ux,uy]=P(ix,iy,62,θ),[dx,dy]=P(ix,iy,62,θ+180);
+  let s=L(10,iy,190,iy)+L(ux,uy,dx,dy);
+  kn.forEach(({a1,a2,t,r=17,lr=26})=>s+=Ac(ix,iy,r,a1,a2)+Lb(ix,iy,lr,a1,a2,t));
+  un.forEach(({a1,a2,nm,iid,lr=26})=>s+=ulAt(ix,iy,lr,a1,a2,nm,iid));
+  return Sv(s);
+}
+function dCross(θ1,θ2,kn,un,ix=100,iy=62){
+  const[a1x,a1y]=P(ix,iy,68,θ1),[a2x,a2y]=P(ix,iy,68,θ1+180);
+  const[b1x,b1y]=P(ix,iy,57,θ2),[b2x,b2y]=P(ix,iy,57,θ2+180);
+  let s=L(a1x,a1y,a2x,a2y)+L(b1x,b1y,b2x,b2y);
+  kn.forEach(({a1,a2,t,r=17,lr=26})=>s+=Ac(ix,iy,r,a1,a2)+Lb(ix,iy,lr,a1,a2,t));
+  un.forEach(({a1,a2,nm,iid,lr=26})=>s+=ulAt(ix,iy,lr,a1,a2,nm,iid));
+  return Sv(s);
+}
+function dPt(rays,kn,un,ix=100,iy=65){
+  let s=L(10,iy,190,iy);
+  rays.forEach(a=>{const[ex,ey]=P(ix,iy,55,a);s+=L(ix,iy,ex,ey);});
+  kn.forEach(({a1,a2,t,r=17,lr=26})=>s+=Ac(ix,iy,r,a1,a2)+Lb(ix,iy,lr,a1,a2,t));
+  un.forEach(({a1,a2,nm,iid,lr=26})=>s+=ulAt(ix,iy,lr,a1,a2,nm,iid));
+  return Sv(s);
+}
+function dPar(marks=[]){
+  const ix1=78,iy1=32,ix2=118,iy2=88;
+  const θ=Math.atan2(iy2-iy1,ix1-ix2)*180/Math.PI;
+  const[ex0,ey0]=P(ix1,iy1,30,θ),[ex3,ey3]=P(ix2,iy2,30,θ+180);
+  return Sv(Arr(10,iy1,185,iy1)+Arr(10,iy2,185,iy2)+L(ex0,ey0,ex3,ey3)+marks.join(''));
+}
+
+/* ── 15 diagram generators ────────────────────────────── */
+const DG=[
+  /* Q1  */ id=>dStr(131,[{a1:131,a2:180,t:'49°'}],[{a1:0,a2:131,nm:'x',iid:id,lr:36}]),
+  /* Q2  */ id=>dStr(45,[{a1:180,a2:225,t:'45°',lr:28}],[{a1:45,a2:180,nm:'k',iid:id,lr:28}]),
+  /* Q3  */ id=>dStr(118,[{a1:118,a2:180,t:'62°'}],[{a1:0,a2:118,nm:'a',iid:id,lr:36}]),
+  /* Q4  */ id=>dStr(32,[{a1:32,a2:180,t:'148°',lr:40}],[{a1:0,a2:32,nm:'x',iid:id,lr:20}]),
+  /* Q5  */ id=>{
+    const[ix1,ix2,iy]=[72,132,62];
+    const[u1x,u1y]=P(ix1,iy,56,55),[d1x,d1y]=P(ix1,iy,50,235);
+    const[u2x,u2y]=P(ix2,iy,55,25),[d2x,d2y]=P(ix2,iy,50,205);
+    const[l1x,l1y]=P(ix1,iy,30,117),[l2x,l2y]=P(ix2,iy,28,103);
+    const[xlx,xly]=P(ix2,iy,24,13);
+    return Sv(L(10,iy,190,iy)+L(u1x,u1y,d1x,d1y)+L(u2x,u2y,d2x,d2y)+
+      Ac(ix1,iy,20,55,180)+Tx(l1x,l1y,'125°')+
+      Ac(ix2,iy,18,25,180)+Tx(l2x,l2y,'155°')+
+      Ac(ix2,iy,13,0,25)+UL(xlx,xly,'x',id));
+  },
+  /* Q6  */ id=>dCross(0,80,[{a1:80,a2:180,t:'100°',lr:38}],[{a1:260,a2:360,nm:'x',iid:id,lr:38}]),
+  /* Q7  */ ()=>dPar([
+    `<circle cx="96" cy="42" r="4.5" fill="#E24B4A"/>`,
+    `<circle cx="127" cy="70" r="4.5" fill="#E24B4A"/>`]),
+  /* Q8  */ ()=>dPar([
+    Tx(87,15,'×','middle',15),
+    Tx(127,70,'×','middle',15)]),
+  /* Q9  */ ()=>dPar([
+    Tx(96,42,'x','middle',12),
+    `<circle cx="100" cy="79" r="4.5" fill="#E24B4A"/>`]),
+  /* Q10 */ id=>dPt([113,28],[{a1:28,a2:113,t:'85°'},{a1:113,a2:180,t:'67°',lr:32}],[{a1:0,a2:28,nm:'x',iid:id,lr:22}]),
+  /* Q11 */ id=>dPt([110,47],[{a1:47,a2:110,t:'63°'},{a1:110,a2:180,t:'70°',lr:32}],[{a1:0,a2:47,nm:'m',iid:id,lr:22}]),
+  /* Q12 */ id=>{
+    const[ix,iy]=[95,68];
+    const[vx,vy]=P(ix,iy,55,90),[rx,ry]=P(ix,iy,50,109);
+    const[qlx,qly]=P(ix,iy,27,99);
+    return Sv(L(10,iy,185,iy)+L(ix,iy,vx,vy)+L(ix,iy,rx,ry)+RA(ix,iy,0,90)+
+      Ac(ix,iy,18,90,109)+UL(qlx,qly,'q',id)+
+      Ac(ix,iy,22,109,180)+Lb(ix,iy,33,109,180,'71°'));
+  },
+  /* Q13 */ id=>{
+    const[ix,iy]=[95,72];
+    const[vx,vy]=P(ix,iy,50,90),[dx,dy]=P(ix,iy,50,32);
+    const[rlx,rly]=P(ix,iy,34,61);
+    return Sv(L(10,iy,185,iy)+L(ix,iy,vx,vy)+L(ix,iy,dx,dy)+RA(ix,iy,0,90)+
+      Ac(ix,iy,18,0,32)+Lb(ix,iy,29,0,32,'32°')+
+      Ac(ix,iy,22,32,90)+UL(rlx,rly,'r',id));
+  },
+  /* Q14 */ id=>{
+    const[ix,iy]=[100,65];
+    const[tx,ty]=P(ix,iy,58,128),[tdx,tdy]=P(ix,iy,55,308);
+    const[sx,sy]=P(ix,iy,50,66);
+    const[xlx,xly]=P(ix,iy,28,33);
+    return Sv(L(10,iy,190,iy)+L(tx,ty,tdx,tdy)+L(ix,iy,sx,sy)+
+      Ac(ix,iy,16,0,66)+UL(xlx,xly,'x',id)+
+      Ac(ix,iy,21,66,128)+Lb(ix,iy,31,66,128,'62°')+
+      Tx(ix+42*Math.cos(64*DR),iy-42*Math.sin(64*DR),'128°'));
+  },
+  /* Q15 */ id=>dPt([127,53],
+    [{a1:0,a2:53,t:'53°',r:16,lr:24},{a1:127,a2:180,t:'53°',r:16,lr:24}],
+    [{a1:53,a2:127,nm:'m',iid:id,lr:30}])
+];
+
+/* ── question data ────────────────────────────────────── */
+const OPTS=['alternate','corresponding','co-interior','neither'];
+const Q=[
+  {r:'Angles on a straight line',   p:'Find the value of x', f:[{l:'x',n:'x',a:131}], s:'Angles on a straight line add to 180°\nx = 180° − 49° = 131°'},
+  {r:'Angles on a straight line',   p:'Find the value of k', f:[{l:'k',n:'k',a:135}], s:'Angles on a straight line add to 180°\nk = 180° − 45° = 135°'},
+  {r:'Angles on a straight line',   p:'Find the value of a', f:[{l:'a',n:'a',a:118}], s:'Angles on a straight line add to 180°\na = 180° − 62° = 118°'},
+  {r:'Angles on a straight line',   p:'Find the value of x', f:[{l:'x',n:'x',a:32}],  s:'Angles on a straight line add to 180°\nx = 180° − 148° = 32°'},
+  {r:'Angles on a straight line',   p:'Find the value of x', f:[{l:'x',n:'x',a:25}],  s:'155° and x are supplementary (straight line):\nx = 180° − 155° = 25°'},
+  {r:'Vertically opposite angles',  p:'Find the value of x', f:[{l:'x',n:'x',a:100}], s:'Vertically opposite angles are equal:\nx = 100°'},
+  {r:'Naming angle pairs', p:'Name the type of angles marked',
+    f:[{l:'The angles are:',n:'t',a:'co-interior',opts:OPTS}],
+    s:'Both angles are between the parallel lines on the SAME side of the transversal.\n→ Co-interior angles (also called same-side interior angles).\nThey add to 180°.'},
+  {r:'Naming angle pairs', p:'Name the type of angles marked',
+    f:[{l:'The angles are:',n:'t',a:'corresponding',opts:OPTS}],
+    s:'Both marks are at the same corner position at each crossing.\n→ Corresponding angles.\nThey are equal on parallel lines.'},
+  {r:'Naming angle pairs', p:'Name the type of angles marked',
+    f:[{l:'The angles are:',n:'t',a:'alternate',opts:OPTS}],
+    s:'The marks are between the lines, on OPPOSITE sides of the transversal.\n→ Alternate angles (Z-angles).\nThey are equal on parallel lines.'},
+  {r:'Angles on a straight line',   p:'Find the value of x', f:[{l:'x',n:'x',a:28}],  s:'Angles on a straight line add to 180°:\nx + 85° + 67° = 180°\nx = 28°'},
+  {r:'Angles on a straight line',   p:'Find the value of m', f:[{l:'m',n:'m',a:47}],  s:'Angles on a straight line add to 180°:\nm + 63° + 70° = 180°\nm = 47°'},
+  {r:'Angles on a straight line',   p:'Find the value of q', f:[{l:'q',n:'q',a:19}],  s:'The three angles (including the right angle) add to 180°:\n71° + 90° + q = 180°\nq = 19°'},
+  {r:'Complementary angles',        p:'Find the value of r', f:[{l:'r',n:'r',a:58}],  s:'The two angles together form a right angle:\nr + 32° = 90°\nr = 58°'},
+  {r:'Splitting an angle',          p:'Find the value of x', f:[{l:'x',n:'x',a:66}],  s:'The ray divides the 128° angle into x and 62°:\nx + 62° = 128°\nx = 66°'},
+  {r:'Angles on a straight line',   p:'Find the value of m', f:[{l:'m',n:'m',a:74}],  s:'Angles on a straight line add to 180°:\n53° + m + 53° = 180°\nm = 74°'},
+];
+
+/* ── quiz state ───────────────────────────────────────── */
+let cur=0, ans={}, sub={}, solOn={};
+
+function chk(fd,v){
+  if(v===undefined||v===null||v==='') return false;
+  if(fd.opts) return v===fd.a;
+  return Math.abs(parseFloat(v)-fd.a)<=0.5;
+}
+function totalScore(){
+  return Q.reduce((s,q,i)=>s+(sub[i]&&q.f.every(fd=>chk(fd,(ans[i]||{})[fd.n]))?1:0),0);
+}
+function go(d){
+  const n=cur+d;
+  if(n>=0&&n<Q.length){ cur=n; render(); }
+}
+function chkAns(){
+  const qi=ans[cur]||{};
+  if(!Q[cur].f.every(fd=>qi[fd.n]!==undefined&&qi[fd.n]!=='')){
+    const fb=document.getElementById('feedback');
+    fb.style.display='block';
+    fb.style.borderColor='var(--color-border-warning)';
+    fb.style.color='var(--color-text-warning)';
+    fb.textContent='Please answer all parts before checking.';
+    return;
+  }
+  sub[cur]=true;
+  render();
+}
+function toggleSol(){
+  solOn[cur]=!solOn[cur];
+  document.getElementById('soldiv').style.display=solOn[cur]?'block':'none';
+  document.getElementById('solbtn').textContent=solOn[cur]?'Hide solution':'Show worked solution';
+}
+
+/* ── render ───────────────────────────────────────────── */
+function render(){
+  const q=Q[cur], qi=ans[cur]||{}, isS=!!sub[cur];
+  const done=Object.keys(sub).length;
+
+  document.getElementById('ql').textContent=`Question ${cur+1} of ${Q.length}`;
+  document.getElementById('sc').textContent=`${totalScore()} / ${done} correct`;
+  document.getElementById('pb').style.width=`${done/Q.length*100}%`;
+
+  /* dots */
+  const dotsEl=document.getElementById('dots');
+  dotsEl.innerHTML='';
+  Q.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='qdot';
+    if(i===cur) d.classList.add('cur');
+    else if(sub[i]) d.classList.add(Q[i].f.every(fd=>chk(fd,(ans[i]||{})[fd.n]))?'ok':'ng');
+    d.textContent=i+1;
+    d.onclick=()=>{cur=i;render();};
+    dotsEl.appendChild(d);
+  });
+
+  document.getElementById('rtag').textContent=q.r;
+  document.getElementById('qnum').textContent=`Q${cur+1}`;
+  document.getElementById('qprompt').textContent=q.p;
+
+  /* diagram */
+  const firstNum=q.f.find(fd=>!fd.opts);
+  const mainId=firstNum?`inp_${cur}_${q.f.indexOf(firstNum)}`:'';
+  document.getElementById('diagram').innerHTML=DG[cur](mainId);
+
+  /* fields */
+  const fEl=document.getElementById('fields');
+  fEl.innerHTML='';
+  q.f.forEach((fd,fi)=>{
+    const iid=`inp_${cur}_${fi}`, cv=(qi[fd.n]!==undefined)?qi[fd.n]:'';
+    if(fd.opts){
+      const pl=document.createElement('p');
+      pl.textContent=fd.l;
+      pl.style.cssText='font-size:14px;font-weight:500;margin:0 0 6px';
+      fEl.appendChild(pl);
+      const od=document.createElement('div');
+      od.className='opts';
+      fd.opts.forEach(opt=>{
+        const b=document.createElement('button');
+        b.className='optb'; b.textContent=opt;
+        if(isS){
+          b.disabled=true;
+          if(opt===fd.a)      b.classList.add('ok');
+          else if(qi[fd.n]===opt) b.classList.add('ng');
+        } else {
+          if(qi[fd.n]===opt) b.classList.add('sel');
+          b.onclick=()=>{
+            if(!ans[cur]) ans[cur]={};
+            ans[cur][fd.n]=opt;
+            od.querySelectorAll('.optb').forEach(x=>x.classList.remove('sel'));
+            b.classList.add('sel');
+          };
+        }
+        od.appendChild(b);
+      });
+      fEl.appendChild(od);
+    } else {
+      const row=document.createElement('div');
+      row.className='inrow';
+      const lb=document.createElement('span');
+      lb.textContent=`${fd.l} =`;
+      lb.style.cssText='font-size:15px;font-weight:500';
+      const inp=document.createElement('input');
+      inp.type='number'; inp.id=iid; inp.value=cv;
+      inp.placeholder='?'; inp.disabled=isS;
+      inp.style.cssText='width:74px;text-align:center;font-size:16px;font-weight:500';
+
+      /* KEY FIX — store answer without re-rendering */
+      inp.addEventListener('input',function(){
+        if(!ans[cur]) ans[cur]={};
+        ans[cur][fd.n]=this.value;
+      });
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter') chkAns();});
+
+      const dg=document.createElement('span');
+      dg.textContent='°';
+      dg.style.cssText='font-size:16px;color:var(--color-text-secondary)';
+      row.appendChild(lb); row.appendChild(inp); row.appendChild(dg);
+      if(isS){
+        const ok=chk(fd,cv);
+        inp.style.color=ok?'var(--color-text-success)':'var(--color-text-danger)';
+        inp.style.borderColor=ok?'var(--color-border-success)':'var(--color-border-danger)';
+        const ic=document.createElement('span');
+        ic.style.cssText=`font-size:13px;color:var(--color-text-${ok?'success':'danger'})`;
+        ic.textContent=ok?'✓':`✗  answer: ${fd.a}°`;
+        row.appendChild(ic);
+      }
+      fEl.appendChild(row);
+    }
+  });
+
+  /* feedback */
+  const fb=document.getElementById('feedback');
+  if(isS){
+    const allOk=q.f.every(fd=>chk(fd,qi[fd.n]));
+    fb.style.display='block';
+    fb.style.borderColor=allOk?'var(--color-border-success)':'var(--color-border-danger)';
+    fb.style.color=allOk?'var(--color-text-success)':'var(--color-text-danger)';
+    fb.textContent=allOk?'Correct!':'Not quite — see the correct answers and worked solution below.';
+  } else fb.style.display='none';
+
+  /* solution */
+  const sw=document.getElementById('solwrap');
+  sw.style.display=isS?'block':'none';
+  if(isS){
+    document.getElementById('soldiv').innerHTML=`<div class="sol">${q.s}</div>`;
+    document.getElementById('soldiv').style.display=solOn[cur]?'block':'none';
+    document.getElementById('solbtn').textContent=solOn[cur]?'Hide solution':'Show worked solution';
+  }
+  const ck=document.getElementById('ckbtn');
+  ck.textContent=isS?'Submitted':'Check answer';
+  ck.disabled=isS;
+}
+
+render();
+</script>
+</body>
+</html>
